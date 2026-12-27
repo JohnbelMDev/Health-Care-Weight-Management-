@@ -1,0 +1,23 @@
+{
+  "name": "health-care-weight-management-",
+  "version": "1.0.0",
+  "description": "The purpose of this app is to help people whose that are seeking help to lose weight and to help align them with their goals and help keep them accountable",
+  "main": "app.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/JohnbelMDev/health-care-weight-management-.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/JohnbelMDev/health-care-weight-management-/issues"
+  },
+  "homepage": "https://github.com/JohnbelMDev/health-care-weight-management-#readme",
+  "dependencies": {
+    "@huggingface/transformers": "^4.3.2"
+  }
+}

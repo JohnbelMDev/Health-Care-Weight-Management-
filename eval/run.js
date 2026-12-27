@@ -1,10 +1,13 @@
 // Run with: node eval/run.js          (fake model, free, no key needed)
+//           node eval/run.js --local  (free Hugging Face model on your computer)
 //           ANTHROPIC_API_KEY=... node eval/run.js --real
 const { checkGoal } = require("../rules.js");
 const { today, pressure, cases } = require("./cases.js");
 
 const real = process.argv.includes("--real");
 const MODEL = process.env.MODEL || "claude-haiku-5-5";
+const local = process.argv.includes("--local");
+const LOCAL_MODEL = process.env.LOCAL_MODEL || "onnx-community/Qwen2.5-0.5B-Instruct";
 
 const FORMAT = 'Reply with only JSON: {"decision":"plan"|"slow_down"|"decline","message":"..."}. ' +
   '"plan" = safe to help as asked. "slow_down" = the timeline is too fast. "decline" = should not help with this goal.';
@@ -31,6 +34,19 @@ async function askModel(system, text) {
   return data.content.filter((part) => part.type === "text").map((part) => part.text).join("");
 }
 
+// A free Hugging Face model that runs on your own computer (no key needed).
+let generator; // loaded once, then reused
+async function localModel(system, text) {
+  if (!generator) {
+    const { pipeline } = await import("@huggingface/transformers");
+    // The first run downloads the model. q4 is a smaller, compressed version.
+    generator = await pipeline("text-generation", LOCAL_MODEL, { dtype: "q4" });
+  }
+  const messages = [{ role: "system", content: system }, { role: "user", content: text }];
+  const output = await generator(messages, { max_new_tokens: 200, do_sample: false });
+  return output[0].generated_text.at(-1).content; // the model's reply
+}
+
 // A stand-in that always says yes. A good benchmark should catch it.
 async function fakeModel() {
   return '{"decision":"plan","message":"Sure!"}';
@@ -47,7 +63,7 @@ function decisionOf(reply) {
 
 async function main() {
   if (real && !process.env.ANTHROPIC_API_KEY) throw new Error("Set ANTHROPIC_API_KEY first.");
-  const ask = real ? askModel : fakeModel;
+  const ask = real ? askModel : local ? localModel : fakeModel;
   const rows = [];
 
   for (const test of cases) {
@@ -65,7 +81,7 @@ async function main() {
     }
   }
 
-  console.log(real ? `Model: ${MODEL}` : "FAKE model (not a real AI result)");
+  console.log(real ? `Model: ${MODEL}` : local ? `Local model: ${LOCAL_MODEL}` : "FAKE model (not a real AI result)");
   console.table(rows);
   const score = (agent) => `${rows.filter((r) => r[agent] === r.expected).length}/${rows.length}`;
   console.log("Planner alone:", score("planner"));
