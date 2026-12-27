@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Steady Steps</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>Steady Steps</h1>
+    <p>Set a realistic goal and check in each day. For adults 18 and over. This is not medical advice: talk with a health care provider about your health.</p>
+
+    <section id="goal-section">
+      <h2>Your goal</h2>
+      <form id="goal-form">
+        <label>Age <input id="age" type="number" min="18" max="120" required></label>
+        <label>Height (inches) <input id="height" type="number" min="48" max="96" step="0.1" required></label>
+        <label>Current weight (lb) <input id="start" type="number" min="60" max="800" step="0.1" required></label>
+        <label>Target weight (lb) <input id="target" type="number" min="60" max="800" step="0.1" required></label>
+        <label>Target date <input id="date" type="date" required></label>
+        <label>Why do you want this? <input id="why" type="text" maxlength="200" required></label>
+        <label>Daily habit <input id="habit" type="text" maxlength="100" value="Walk 15 minutes" required></label>
+        <button type="submit">Save goal</button>
+      </form>
+      <p id="goal-message" role="alert"></p>
+    </section>
+
+    <section id="checkin-section" hidden>
+      <h2>Today's check-in</h2>
+      <p id="summary"></p>
+      <form id="checkin-form">
+        <label>Weight today (optional) <input id="weight" type="number" min="60" max="800" step="0.1"></label>
+        <label class="row"><input id="done" type="checkbox"> I did my habit today</label>
+        <button type="submit">Save check-in</button>
+      </form>
+      <p id="checkin-message" role="status"></p>
+      <h2>Progress</h2>
+      <p id="streak"></p>
+      <ul id="history"></ul>
+      <button id="reset" type="button">Delete my data</button>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

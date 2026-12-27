@@ -1,0 +1,12 @@
+/* box-sizing: padding and borders count inside an element's width */
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; background: #f3f6f4; color: #1d2b24; line-height: 1.5; }
+main { max-width: 32rem; margin: 0 auto; padding: 1rem; }
+section { background: #fff; border-radius: 12px; padding: 1rem; margin-bottom: 1rem; }
+label { display: block; margin-bottom: .75rem; }
+input { display: block; width: 100%; padding: .5rem; font: inherit; border: 1px solid #9aaca2; border-radius: 6px; }
+/* the checkbox sits beside its text instead of below it */
+.row input { display: inline; width: auto; margin-right: .5rem; }
+button { font: inherit; padding: .6rem 1rem; border: 0; border-radius: 6px; background: #1f6f4a; color: #fff; cursor: pointer; }
+#reset { background: #6b7770; }
+[hidden] { display: none; }
