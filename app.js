@@ -1,8 +1,5 @@
 // KEY is the label our data is saved under in localStorage.
 const KEY = "steadySteps";
-const MIN_BMI = 18.5; // below this, a weight counts as "underweight"
-const MAX_LB_PER_WEEK = 2; // CDC's gradual pace is about 1 to 2 lb a week
-
 // $ is a short helper that finds an element by its id.
 const $ = (id) => document.getElementById(id);
 
@@ -29,27 +26,6 @@ function dayString(d) {
   const month = String(d.getMonth() + 1).padStart(2, "0");
   const day = String(d.getDate()).padStart(2, "0");
   return `${d.getFullYear()}-${month}-${day}`;
-}
-
-// BMI (body mass index) compares weight with height. It is a rough screen only.
-function bmi(pounds, inches) {
-  return (703 * pounds) / (inches * inches);
-}
-
-// The "conditions": return a problem message, or "" if the goal is okay.
-function checkGoal(goal, today) {
-  if (goal.age < 18) return "This app is for adults 18 and over.";
-  if (goal.target >= goal.start) return "Target weight must be below current weight.";
-  if (bmi(goal.target, goal.height) < MIN_BMI) {
-    return "That target is in the underweight range. Please choose a higher one and talk with a health care provider.";
-  }
-  const weeks = (new Date(goal.date) - new Date(today)) / (7 * 24 * 60 * 60 * 1000);
-  if (weeks <= 0) return "Choose a target date in the future.";
-  const pace = (goal.start - goal.target) / weeks;
-  if (pace > MAX_LB_PER_WEEK) {
-    return "That date needs more than 2 lb a week. Please choose a later date.";
-  }
-  return "";
 }
 
 // Count days in a row with the habit done, going backwards from today.
